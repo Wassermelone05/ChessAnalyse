@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChessAnalyse</title>
+<meta name="theme-color" content="#262421">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ChessAnalyse">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Startseite: Profil + Partienliste -->
+<main id="home" class="view">
+  <header class="top"><h1>♞ ChessAnalyse</h1></header>
+
+  <form id="userForm" class="card">
+    <label for="username">chess.com-Benutzername</label>
+    <div class="row">
+      <input id="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="z. B. hikaru" required>
+      <button type="submit">Laden</button>
+    </div>
+    <label for="depth">Genauigkeit der Analyse</label>
+    <select id="depth">
+      <option value="10">Schnell (Tiefe 10)</option>
+      <option value="13" selected>Normal (Tiefe 13)</option>
+      <option value="16">Gründlich (Tiefe 16, langsam)</option>
+    </select>
+  </form>
+
+  <p id="status" class="status"></p>
+  <ul id="games" class="games"></ul>
+
+  <details class="card">
+    <summary>PGN einfügen</summary>
+    <textarea id="pgnInput" rows="6" placeholder="[Event &quot;...&quot;]&#10;1. e4 e5 2. Nf3 ..."></textarea>
+    <button id="pgnBtn" type="button">Analysieren</button>
+  </details>
+
+  <footer class="foot">Stockfish 19 läuft direkt auf deinem Gerät. Bewertung angelehnt an die chess.com Game Review – keine offizielle chess.com-App.</footer>
+</main>
+
+<!-- Analyse -->
+<main id="analysis" class="view hidden">
+  <header class="top">
+    <button id="backBtn" class="ghost">‹ Zurück</button>
+    <span id="opening" class="opening"></span>
+  </header>
+
+  <div id="playerTop" class="player"></div>
+  <div class="boardWrap">
+    <div id="evalbar" class="evalbar"><div id="evalfill"></div><span id="evaltext"></span></div>
+    <div id="board" class="board"></div>
+  </div>
+  <div id="playerBottom" class="player"></div>
+
+  <div id="progress" class="progress"><div id="progressFill"></div><span id="progressText"></span></div>
+
+  <div id="moveInfo" class="card moveinfo"></div>
+
+  <nav class="navbtns">
+    <button data-nav="first">⏮</button>
+    <button data-nav="prev">◀</button>
+    <button data-nav="flip">⇅</button>
+    <button data-nav="next">▶</button>
+    <button data-nav="last">⏭</button>
+  </nav>
+
+  <section id="summary" class="card summary"></section>
+  <section id="moves" class="card movelist"></section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

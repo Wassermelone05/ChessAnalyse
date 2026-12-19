@@ -2,6 +2,16 @@
 
 Chess-Analyse-Bot für chess.com-Partien – nur für privaten Gebrauch und Forschung.
 
+## 📱 Web-App für iPhone & iPad
+
+**https://wassermelone05.github.io/ChessAnalyse/**
+
+In Safari öffnen → Teilen → „Zum Home-Bildschirm“. Benutzernamen eingeben, Partie antippen –
+Stockfish rechnet direkt auf dem Gerät. Funktioniert mit jedem öffentlichen chess.com-Profil.
+Der Code der Web-App liegt in `docs/` (reines HTML/JavaScript, kein Build nötig).
+
+## Python-Version (Computer)
+
 Der Bot lädt deine Partien über die öffentliche chess.com-API, lässt jede Stellung von
 Stockfish bewerten und ordnet jeden Zug in die Kategorien der chess.com Game Review ein:
 
@@ -105,7 +115,12 @@ for m in report.moves:
 pip install pytest && python -m pytest
 ```
 
-## Daten
+## Daten & Lizenzen
 
 `chessanalyse/data/openings.tsv` stammt aus
 [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (Public Domain / CC0).
+
+Die Web-App enthält:
+* [Stockfish.js](https://github.com/nmrugg/stockfish.js) 19 (lite, single-threaded) – GPLv3, siehe `docs/vendor/STOCKFISH-COPYING.txt`
+* [chess.js](https://github.com/jhlywa/chess.js) – BSD-2-Clause, siehe `docs/vendor/CHESSJS-LICENSE.txt`
+* Figuren „cburnett“ von Colin M.L. Burnett (über [lichess](https://github.com/lichess-org/lila)) – CC BY-SA 3.0
